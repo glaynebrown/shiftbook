@@ -297,21 +297,27 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .eos-pt ul{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--ink)}
 .eos-ok{color:var(--done);font-weight:700;font-size:14px}
 .qbl-over{color:var(--danger);font-weight:800}
-.qgrid{margin-top:10px}
-.qhead{display:grid;grid-template-columns:2fr 3fr;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;padding:0 2px 6px}
-.qhead.qtot{text-transform:none;letter-spacing:0;font-size:13px;padding-top:10px;border-top:1px solid var(--line);margin-top:10px}
-.qrow{display:grid;grid-template-columns:2fr 3fr;gap:8px;padding:10px 0;border-top:1px dashed var(--line)}
-.qcell{display:flex;flex-direction:column;gap:4px;min-width:0}
-.qcell input,.qcell select{min-height:38px;padding:6px 8px;font-size:15px}
-.qnone{align-items:center;justify-content:center;color:var(--muted);font-size:20px}
-.qlab{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:space-between}
-.qitem{display:grid;grid-template-columns:minmax(0,1fr) auto 54px 20px;gap:4px;align-items:center}
-.qitem select{font-size:13px;padding:6px 4px;min-width:0}
-.qitem input{padding:6px 6px;text-align:center}
-.qtimes{color:var(--muted);font-size:13px}
-.qx{color:var(--muted);font-size:13px;padding:2px 4px}
-.qadd{align-self:flex-start;color:var(--accent);font-weight:600;font-size:13px;padding:2px 0}
-.qres{grid-column:1 / -1;font-size:12px;color:var(--muted);text-align:right}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--card)}
+.qcard-h{display:flex;align-items:center;justify-content:space-between;min-height:34px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.qline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.qline>span:first-child{font-size:15px;font-weight:600}
+.qline .qbox{width:150px}
+.qbox{position:relative;display:block}
+.qbox input{height:44px;min-height:44px;padding:0 34px 0 12px;font-size:16px;text-align:right}
+.qbox i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none}
+.qsub{font-size:13px;color:var(--muted);font-weight:600;margin:12px 0 2px}
+.qitem{display:grid;grid-template-columns:minmax(0,1fr) 84px 36px;gap:6px;align-items:center;margin-top:6px}
+.qitem select{-webkit-appearance:none;appearance:none;height:44px;min-height:44px;padding:0 30px 0 12px;font-size:16px;min-width:0;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center/12px 8px}
+.qitem .qbox input{padding:0 12px;text-align:center}
+.qitem .qbox:has(i) input{padding-right:24px}
+.qdel{width:36px;height:44px;display:grid;place-items:center;color:var(--danger)}
+.qdel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qadd{color:var(--accent);font-weight:700;font-size:14px;padding:8px 0 2px}
+.qres{font-size:13px;color:var(--muted);text-align:right;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.qsum{background:var(--accent-soft);border-color:transparent}
+.qsum-big{display:flex;align-items:baseline;justify-content:space-between;margin-top:2px}
+.qsum-big>span:first-child{font-weight:800;font-size:17px}
 .to-line{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:2}
 .to-line input{display:inline-block;width:auto;min-width:90px;max-width:100%;min-height:34px;padding:4px 8px;margin:0 4px}
 .to-script{font-size:20px;line-height:1.45;padding-left:26px;margin:10px 0}
@@ -369,12 +375,37 @@ nav button.on{color:var(--accent)}
 /* sheet */
 #sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10;display:flex;align-items:flex-end;justify-content:center}
 #sheet[hidden]{display:none}
+html.sheet-open,html.sheet-open body{overflow:hidden}
+#sheet,.sheet-card{overscroll-behavior:contain}
 .sheet-card{background:var(--card);width:100%;max-width:680px;max-height:92vh;max-height:calc(100dvh - 16px - env(safe-area-inset-top) - var(--kb, 0px));overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 .step-ed{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
 .step-ed .h-row button{min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--line);font-size:15px}
 .hide{display:none!important}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 #toast.show{opacity:1}
+#toast.has-undo{pointer-events:auto;display:flex;align-items:center;gap:14px}
+#toast button{color:var(--accent-soft);font-weight:800;font-size:14px;padding:2px 0;text-decoration:underline}
+/* row popup: on this row vs add */
+.row-sec{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:10px 0 6px}
+.row-sec.add{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.row-item{display:flex;align-items:center;gap:6px;background:var(--accent-soft);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:6px}
+.row-item .it-l{flex:1;min-width:0;font-weight:700}
+.row-item .remind-sel,.row-item .flag-btn{background:var(--card)}
+.del-btn{flex:none;display:flex;align-items:center;gap:3px;min-height:34px;padding:0 8px;border-radius:8px;color:var(--danger);font-size:13px;font-weight:700}
+.del-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet-card .row-chips{flex-wrap:nowrap;overflow-x:auto;gap:4px;margin-top:0;padding-bottom:2px;scrollbar-width:none}
+.row-chips::-webkit-scrollbar{display:none}
+.sheet-card .row-chips .chip{flex:1 0 auto;min-height:32px;padding:0 6px;font-size:13px}
+.tag-at{font-weight:500;font-size:12px;opacity:.75}
+/* Add sheet: interval chips, ±5 steppers */
+.f-lab{font-size:13px;color:var(--muted);font-weight:600;margin-top:12px}
+.sc-every{flex-wrap:nowrap;overflow-x:auto;gap:5px;scrollbar-width:none}
+.sc-every::-webkit-scrollbar{display:none}
+.sheet-card .sc-every .chip{flex:none;min-height:34px;padding:0 10px;font-size:13px}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:42px;padding:3px}
+.stepper button{min-width:44px;min-height:34px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.stepper b{font-variant-numeric:tabular-nums;font-size:16px}
+#sc-short[hidden],#sc-long[hidden],#row-other[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -442,9 +473,15 @@ function fmt(txt) {
   return html;
 }
 let toastTimer;
-function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+// Pass undo to show an Undo button (stays a little longer)
+function toast(msg, undo) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show'); t.classList.toggle('has-undo', !!undo);
+  if (undo) {
+    const b = document.createElement('button'); b.textContent = 'Undo';
+    b.onclick = () => { undo(); t.classList.remove('show', 'has-undo'); clearTimeout(toastTimer); };
+    t.appendChild(b);
+  }
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show', 'has-undo'), undo ? 4500 : 2200);
 }
 
 /* ---------- default content (from Bella's Book, 3/2026 + 9/2026 updates) ---------- */
@@ -1176,23 +1213,43 @@ try { ui.tab = localStorage.getItem(KEY + '-tab') || 'shift'; if (ui.tab === 'pr
 if (ui.tab === 'callouts') ui.tab = 'more'; // call-outs moved into More
 
 /* ---------- sheet ---------- */
-function openSheet(html) { const s = $('#sheet'); s.innerHTML = '<div class="sheet-card">' + html + '</div>'; s.hidden = false; }
+// keep = redrawing the same popup: stay where you were scrolled
+function openSheet(html, keep) {
+  const s = $('#sheet'), top = keep && !s.hidden && s.firstElementChild ? s.firstElementChild.scrollTop : 0;
+  s.innerHTML = '<div class="sheet-card">' + html + '</div>'; s.hidden = false;
+  document.documentElement.classList.add('sheet-open'); // page behind stays put
+  if (top) s.firstElementChild.scrollTop = top;
+}
+// Scroll the popup (not the page) just enough to show el
+function showInSheet(el) {
+  const c = $('#sheet .sheet-card'); if (!c || !el) return;
+  const r = el.getBoundingClientRect(), cr = c.getBoundingClientRect();
+  if (r.bottom > cr.bottom - 10) c.scrollTop += r.bottom - cr.bottom + 10;
+  else if (r.top < cr.top + 10) c.scrollTop -= cr.top + 10 - r.top;
+}
 function closeSheet() {
   ui.startPt = undefined;
-  $('#sheet').hidden = true; $('#sheet').innerHTML = ''; ui.draft = null; ui.todoSheet = null; ui.todoEditing = false; ui.shiftDraft = null; ui.dlType = null; if (ui.qblSheet && ui.tab === 'shift') setTimeout(render, 0); ui.qblSheet = null; ui.timeoutSheet = null;
+  $('#sheet').hidden = true; $('#sheet').innerHTML = ''; document.documentElement.classList.remove('sheet-open'); ui.draft = null; ui.todoSheet = null; ui.todoEditing = false; ui.shiftDraft = null; ui.dlType = null; if (ui.qblSheet && ui.tab === 'shift') setTimeout(render, 0); ui.qblSheet = null; ui.timeoutSheet = null;
   if (ui.resetTimer) keepShift(); // closing the reset warning = keep the shift
 }
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 // iPhone's keyboard slides over the page instead of shrinking it, so lift popups to sit just above it
+// Only moves when the keyboard opens/closes — iPhone nudges the screen on every keystroke, and chasing those made popups jump
+let fitKey = '', fitTimer;
 function fitSheet() {
   const vv = window.visualViewport, s = $('#sheet'); if (!vv) return;
-  const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
-  s.style.bottom = kb ? kb + 'px' : ''; s.style.top = kb ? vv.offsetTop + 'px' : '';
+  const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)), top = kb ? Math.round(vv.offsetTop) : 0;
+  if (fitKey === kb + ',' + top) return;
+  fitKey = kb + ',' + top;
+  s.style.bottom = kb ? kb + 'px' : ''; s.style.top = kb ? top + 'px' : '';
   s.style.setProperty('--kb', kb + 'px');
 }
-if (window.visualViewport) { visualViewport.addEventListener('resize', fitSheet); visualViewport.addEventListener('scroll', fitSheet); }
+if (window.visualViewport) {
+  visualViewport.addEventListener('resize', fitSheet);
+  visualViewport.addEventListener('scroll', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitSheet, 250); });
+}
 // Once the keyboard is up, make sure the box you're typing in is in view
-$('#sheet').addEventListener('focusin', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) setTimeout(() => { fitSheet(); e.target.scrollIntoView({ block: 'nearest' }); }, 350); });
+$('#sheet').addEventListener('focusin', e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) setTimeout(() => { fitSheet(); showInSheet(e.target); }, 350); });
 
 /* ---------- render ---------- */
 const TITLES = { reference: 'Reference', running: 'Running', shift: 'Shift', notes: 'Notes', more: 'More' };
@@ -1658,7 +1715,7 @@ const actions = {
         chk('pp:pph', 'PPH paper'); chk('pp:charge', 'Charge sheet'); chk('pp:report', 'Report given');
       } else if (p.dischargedAt) chk('dc:charting', 'Discharge charting');
       else chk('report2', 'Report given');
-      const late = p.tags.filter(g => !g.done && sinceStart(g.t) < shiftLen() && slotMs(g.t) <= now).length;
+      const late = p.tags.filter(g => !g.done && inShiftTag(g) && tagMs(g) <= now).length;
       if (late) open.push(`${late} time-clock item${late === 1 ? '' : 's'} not checked off`);
       const todos = p.todos.filter(t => !t.done);
       if (todos.length) open.push(`To-do: ${todos.map(t => esc(t.text)).join(', ')}`);
@@ -1700,9 +1757,9 @@ const actions = {
     if (sd.start === sd.end) { toast('Start and end can\'t be the same'); return; }
     Object.assign(sh, { type: sd.type, startMin: sd.start, endMin: sd.end });
     // Re-fit hourly strips to the new hours
-    const base = gridTimes().filter((_, i) => i % 2 === 0);
+    const base = hourTimes();
     sh.patients.forEach(p => {
-      p.tags = p.tags.filter(g => g.done || sinceStart(g.t) < shiftLen() && (g.label !== 'Strip' || base.includes(g.t)));
+      p.tags = p.tags.filter(g => g.done || inShiftTag(g) && (g.label !== 'Strip' || base.includes(g.t)));
       if (p.tags.some(g => g.label === 'Strip') || !p.tags.length) base.forEach(t => {
         if (!p.tags.some(g => g.t === t && g.label === 'Strip')) p.tags.push({ id: uid(), t, label: 'Strip', done: false });
       });
@@ -1823,13 +1880,14 @@ const actions = {
   qblBack() { renderQblSheet(); },
   qblOpen(d) { ui.qblSheet = d.p; renderQblSheet(); },
   qblMode(d) { qblData(qblOwner()).mode = d.m; save(); renderQblSheet(); },
-  qblAddRow() { qblData(qblOwner()).rows.push({ g: '', items: [] }); save(); renderQblSheet(); },
+  qblAddRow() { const q = qblData(qblOwner()); q.rows.push({ g: '', items: [] }); save(); renderQblSheet(); showInSheet($(`[data-qcard="${q.rows.length - 1}"]`)); },
   qblDelRow(d) { qblData(qblOwner()).rows.splice(+d.i, 1); save(); renderQblSheet(); },
   qblAddItem(d) {
     const r = qblData(qblOwner()).rows[+d.i], dw = dryWeights();
     const unused = x => !r.items.some(it => it.name === x.name);
     const next = ['Lap', 'Lap counter'].map(n => dw.find(x => x.name === n && unused(x))).find(Boolean) || dw.find(unused) || dw[0] || {};
     r.items.push({ name: next.name || '', count: '' }); save(); renderQblSheet();
+    showInSheet($(`[data-qcard="${d.i}"] .qadd`));
   },
   qblDelItem(d) { qblData(qblOwner()).rows[+d.i].items.splice(+d.j, 1); save(); renderQblSheet(); },
   qblClear() {
@@ -1875,49 +1933,83 @@ const actions = {
   sched(d) {
     const p = curPt(d.p), preset = SCHED[d.label] || { every: 240 };
     const times = gridTimes(), next = nextGridTime(times);
+    // Short checks start from now (nearest 5 min), nudged ±5 — no scrolling dial
+    const nowM = Math.round((Date.now() - slotMs(tStr(state.shift.startMin))) / 300000) * 5;
+    ui.sc = { every: preset.every, at: Math.max(0, Math.min(shiftLen(), nowM)), count: 4 };
     openSheet(`<h3>Add ${d.label ? esc(d.label === 'Strip' ? 'strip charting' : d.label) : 'something'}</h3>
       <label class="f">What<input id="sc-label" value="${esc(d.label || '')}" placeholder="e.g. Miso"></label>
-      <div class="grid2"><label class="f">Every<select id="sc-every">
-        ${[[30, '30 min'], [60, '1 hr'], [120, '2 hrs'], [240, '4 hrs'], [0, 'Just once']].map(([v, t]) => `<option value="${v}"${v === preset.every ? ' selected' : ''}>${t}</option>`).join('')}
-      </select></label>
-      <label class="f">Starting<select id="sc-start">${times.map(t => `<option value="${t}"${t === next ? ' selected' : ''}>${fmtT(t)}</option>`).join('')}</select></label></div>
+      <div class="f-lab">Every</div>
+      <div class="chips sc-every">${SC_EVERY.map(([v, t]) => `<button class="chip${v === ui.sc.every ? ' on' : ''}" data-a="scEvery" data-v="${v}">${t}</button>`).join('')}</div>
+      <div id="sc-short" class="grid2"${ui.sc.every && ui.sc.every < 30 ? '' : ' hidden'}>
+        <div><div class="f-lab">Starting</div><div class="stepper"><button data-a="scNudge" data-k="at" data-v="-5" aria-label="5 minutes earlier">−5</button><b id="sc-at"></b><button data-a="scNudge" data-k="at" data-v="5" aria-label="5 minutes later">+5</button></div></div>
+        <div><div class="f-lab">How many</div><div class="stepper"><button data-a="scNudge" data-k="count" data-v="-1" aria-label="Fewer">−</button><b id="sc-count"></b><button data-a="scNudge" data-k="count" data-v="1" aria-label="More">+</button></div></div>
+      </div>
+      <label class="f" id="sc-long"${ui.sc.every && ui.sc.every < 30 ? ' hidden' : ''}>Starting<select id="sc-start">${times.map(t => `<option value="${t}"${t === next ? ' selected' : ''}>${fmtT(t)}</option>`).join('')}</select></label>
       <label class="chk-line"><input type="checkbox" id="sc-flag"${preset.flag ? ' checked' : ''}> ⚑ Flag as important <span class="muted small" style="font-weight:400">— turns pink if missed</span></label>
       <label class="f">⏰ Remind me<select id="sc-remind">${remindOptions(preset.remind || 0)}</select></label>
       ${preset.hint ? `<p class="muted small" style="margin-top:8px">${preset.hint}</p>` : ''}
       <div class="btn-row"><button class="btn danger" data-a="schedRemove" data-p="${p.id}">Remove upcoming</button>
       <span style="flex:1"></span><button class="btn" data-a="closeSheet">Cancel</button>
       <button class="btn primary" data-a="schedAdd" data-p="${p.id}">Add</button></div>`);
+    scShow();
     if (!d.label) $('#sc-label').focus();
   },
+  scEvery(d) {
+    ui.sc.every = +d.v; const short = ui.sc.every && ui.sc.every < 30;
+    $$('.sc-every .chip').forEach(b => b.classList.toggle('on', b.dataset.v === d.v));
+    $('#sc-short').hidden = !short; $('#sc-long').hidden = short;
+  },
+  scNudge(d) {
+    if (d.k === 'at') ui.sc.at = Math.max(0, Math.min(shiftLen(), ui.sc.at + +d.v));
+    else ui.sc.count = Math.max(1, Math.min(12, ui.sc.count + +d.v));
+    scShow();
+  },
   schedAdd(d) {
-    const p = curPt(d.p), label = $('#sc-label').value.trim(), every = +$('#sc-every').value, start = $('#sc-start').value, flag = $('#sc-flag').checked, remind = +$('#sc-remind').value || 0;
+    const p = curPt(d.p), label = $('#sc-label').value.trim(), every = ui.sc.every, flag = $('#sc-flag').checked, remind = +$('#sc-remind').value || 0;
     if (!label) { toast('What are you adding?'); return; }
-    const times = gridTimes(), s0 = sinceStart(start);
-    const at = times.filter(t => sinceStart(t) >= s0 && (every ? (sinceStart(t) - s0) % every === 0 : t === start));
-    at.forEach(t => {
-      if (!p.tags.some(g => g.t === t && g.label.toLowerCase() === label.toLowerCase())) p.tags.push({ id: uid(), t, label, done: false, flag, remind });
-    });
+    const same = g => g.label.toLowerCase() === label.toLowerCase();
+    let at;
+    if (every && every < 30) { // exact times, each on the half-hour row it falls in
+      at = [];
+      for (let i = 0, m = ui.sc.at; i < ui.sc.count && m <= shiftLen(); i++, m += every) at.push(tStr(state.shift.startMin + m));
+      at.forEach(x => {
+        const t = rowOf(x);
+        if (!p.tags.some(g => tagT(g) === x && same(g))) p.tags.push(Object.assign({ id: uid(), t, label, done: false, flag, remind }, x === t ? {} : { at: x }));
+      });
+    } else {
+      const start = $('#sc-start').value, s0 = sinceStart(start);
+      at = gridTimes().filter(t => sinceStart(t) >= s0 && (every ? (sinceStart(t) - s0) % every === 0 : t === start));
+      at.forEach(t => {
+        if (!p.tags.some(g => g.t === t && !g.at && same(g))) p.tags.push({ id: uid(), t, label, done: false, flag, remind });
+      });
+    }
     const nTemp = vsDropsTemp(p, label, at);
     save(); closeSheet(); render();
     if (nTemp) toast(`Took Temp off ${nTemp} time${nTemp === 1 ? '' : 's'} — V/S includes it`);
   },
   schedRemove(d) {
-    const p = curPt(d.p), label = $('#sc-label').value.trim().toLowerCase(), s0 = sinceStart($('#sc-start').value);
+    const p = curPt(d.p), label = $('#sc-label').value.trim().toLowerCase();
+    const s0 = ui.sc.every && ui.sc.every < 30 ? ui.sc.at : sinceStart($('#sc-start').value);
     if (!label) { toast('Type what to remove'); return; }
     const before = p.tags.length;
-    p.tags = p.tags.filter(g => !(g.label.toLowerCase() === label && !g.done && sinceStart(g.t) >= s0));
+    p.tags = p.tags.filter(g => !(g.label.toLowerCase() === label && !g.done && sinceStart(tagT(g)) >= s0));
     save(); closeSheet(); render(); toast(`Removed ${before - p.tags.length} upcoming`);
   },
-  rowEdit(d) { ui.rowEdit = { p: d.p, t: d.t }; renderRowEditor(); },
+  rowEdit(d) { ui.rowEdit = { p: d.p, t: d.t }; ui.rowOther = false; renderRowEditor(); },
+  rowOther() { ui.rowOther = true; $('#row-other').hidden = false; $('#row-new').focus(); },
   rowAdd(d) {
     const p = curPt(ui.rowEdit.p), label = (d.label || $('#row-new').value).trim();
     if (!label) return;
     p.tags.push({ id: uid(), t: ui.rowEdit.t, label, done: false, flag: !!(SCHED[label] && SCHED[label].flag), remind: (SCHED[label] && SCHED[label].remind) || 0 });
-    vsDropsTemp(p, label, [ui.rowEdit.t]); save(); renderRowEditor(); render();
+    ui.rowOther = false; vsDropsTemp(p, label, [ui.rowEdit.t]); save(); renderRowEditor(); render();
   },
   remindClose(d) { curPt(d.p).tags.find(g => g.id === d.id).dismissed = true; save(); render(); },
   tagFlag(d) { const g = curPt(ui.rowEdit.p).tags.find(x => x.id === d.id); g.flag = !g.flag; save(); renderRowEditor(); render(); },
-  tagDel(d) { const p = curPt(ui.rowEdit.p); p.tags = p.tags.filter(g => g.id !== d.id); save(); renderRowEditor(); render(); },
+  tagDel(d) {
+    const p = curPt(ui.rowEdit.p), i = p.tags.findIndex(g => g.id === d.id), g = p.tags[i];
+    p.tags.splice(i, 1); save(); renderRowEditor(); render();
+    toast(`Deleted ${g.label}`, () => { p.tags.splice(i, 0, g); save(); render(); if (ui.rowEdit && !$('#sheet').hidden) renderRowEditor(); });
+  },
 
   // delivery
   deliver(d) {
@@ -2274,6 +2366,8 @@ function stripTags(fromNow) {
     .filter(t => !fromNow || slotMs(t) >= Date.now() - 5 * 60000) // mid-shift: only slots still coming up
     .map(t => ({ id: uid(), t, label: 'Strip', done: false }));
 }
+const SC_EVERY = [[5, 'q5'], [15, 'q15'], [20, 'q20'], [30, 'q30'], [60, '1 hr'], [120, '2 hr'], [240, '4 hr'], [0, 'Once']];
+function scShow() { $('#sc-at').textContent = fmtT(tStr(state.shift.startMin + ui.sc.at)); $('#sc-count').textContent = '×' + ui.sc.count; }
 const SCHED = {
   'Strip': { every: 60 },
   'Pit': { every: 30, remind: 5, hint: 'Strip charting q30min while on pit — adds the in-between half hours to the clock.' },
@@ -2286,7 +2380,7 @@ const SCHED = {
 function vsDropsTemp(p, label, times) {
   if (label.toLowerCase() !== 'v/s') return 0;
   const before = p.tags.length;
-  p.tags = p.tags.filter(g => !(times.includes(g.t) && !g.done && g.label.toLowerCase() === 'temp'));
+  p.tags = p.tags.filter(g => !(times.includes(tagT(g)) && !g.done && g.label.toLowerCase() === 'temp'));
   return before - p.tags.length;
 }
 const curPt = id => state.shift.patients.find(x => x.id === id);
@@ -2306,12 +2400,17 @@ function sinceStart(t) {
   const m = +t.slice(0, 2) * 60 + +t.slice(2);
   return (m - state.shift.startMin + 1440) % 1440;
 }
-// Every half hour from 30 min after shift start to 30 min before the end (0730–1830 on a normal day)
+// Every half hour from 30 min after shift start through the end (0730–1900 on a normal day — the 1900 check is still your shift)
 function gridTimes() {
-  const out = [];
-  for (let m = 30; m <= shiftLen() - 30; m += 30) out.push(tStr(state.shift.startMin + m));
+  const out = [], last = shiftLen() < 1440 ? shiftLen() : 1410;
+  for (let m = 30; m <= last; m += 30) out.push(tStr(state.shift.startMin + m));
   return out;
 }
+// Short checks (q5/q15/q20) keep their exact time in g.at and sit on the half-hour row they fall in (g.t)
+const tagT = g => g.at || g.t;
+const tagMs = g => slotMs(tagT(g));
+const inShiftTag = g => sinceStart(tagT(g)) <= shiftLen();
+const rowOf = at => tStr(state.shift.startMin + Math.floor(sinceStart(at) / 30) * 30);
 function slotMs(t) {
   const base = new Date(state.shift.startedAt);
   base.setHours(0, state.shift.startMin, 0, 0);
@@ -2352,7 +2451,7 @@ const nowSlot = () => Math.max(0, Math.min(shiftLen() - 30, Math.floor((Date.now
 function clockTimes(p) {
   const base = hourTimes()
     .filter(t => sinceStart(t) >= (p.clockFrom || 0)); // patients added mid-shift start from when they were added
-  const inShift = p.tags.filter(g => sinceStart(g.t) < shiftLen());
+  const inShift = p.tags.filter(inShiftTag);
   return { base, times: [...new Set([...base, ...inShift.map(g => g.t)])].sort((a, b) => sinceStart(a) - sinceStart(b)) };
 }
 const clockRowDone = (p, t) => { const tags = p.tags.filter(g => g.t === t); return tags.length && tags.every(g => g.done); };
@@ -2364,12 +2463,12 @@ function clockHtml(p, fold) {
   const rows = [...times.filter(t => !(hide && rowDone(t))), ...ghosts].sort((a, b) => sinceStart(a) - sinceStart(b));
   return `<div class="clock" data-p="${p.id}">` + rows.map(t => {
     if (ghosts.includes(t)) return `<div class="tr ghost" data-t="${t}"><span class="tt">${fmtT(t)}</span><span class="dash">–</span><span class="tags"></span></div>`;
-    const tags = p.tags.filter(g => g.t === t);
-    const done = tags.length && tags.every(g => g.done), due = !done && tags.length && slotMs(t) <= now;
+    const tags = p.tags.filter(g => g.t === t).sort((a, b) => sinceStart(tagT(a)) - sinceStart(tagT(b)));
+    const done = tags.length && tags.every(g => g.done), due = !done && tags.some(g => !g.done && tagMs(g) <= now);
     return `<div class="tr${base.includes(t) ? '' : ' half'}" data-t="${t}">
       <button class="tt${done ? ' done' : due ? ' due' : ''}" data-a="rowEdit" data-p="${p.id}" data-t="${t}">${fmtT(t)}${done ? ' ✓' : ''}</button>
       <span class="dash">–</span>
-      <span class="tags">${tags.map(g => `<button class="tag${g.done ? ' done' : ''}${g.flag ? ' flag' : ''}${g.flag && !g.done && slotMs(t) <= now ? ' missed' : ''}" data-a="tagTog" data-p="${p.id}" data-id="${g.id}">${esc(g.label)}</button>`).join('')}</span>
+      <span class="tags">${tags.map(g => `<button class="tag${g.done ? ' done' : ''}${g.flag ? ' flag' : ''}${g.flag && !g.done && tagMs(g) <= now ? ' missed' : ''}" data-a="tagTog" data-p="${p.id}" data-id="${g.id}">${esc(g.label)}${g.at ? ` <span class="tag-at">${fmtT(g.at)}</span>` : ''}</button>`).join('')}</span>
       <button class="tr-add" data-a="rowEdit" data-p="${p.id}" data-t="${t}" aria-label="Add something at ${t}">+</button>
     </div>`;
   }).join('') + '</div>';
@@ -2452,40 +2551,36 @@ function renderQblSheet() {
   const p = qblOwner(), q = qblData(p), dw = dryWeights(), parts = qblParts(p), cs = qblMode(p) === 'cs';
   const opts = cur => `<option value="${OTHER}"${cur === OTHER ? ' selected' : ''}>Other</option>`
     + dw.map(d => `<option value="${esc(d.name)}"${d.name === cur ? ' selected' : ''}>${esc(d.name)}</option>`).join('');
-  const num1 = (attrs, val, ph) => `<input type="number" inputmode="decimal" ${attrs} value="${esc(val)}" placeholder="${ph || ''}">`;
-  const fluidRow = cs
-    ? `<div class="qrow"><div class="qcell"><span class="qlab">Canister (mL)</span>${num1('data-qbl="canister"', q.canister)}</div>
-        <div class="qcell"><span class="qlab">Amniotic (mL)</span>${num1('data-qbl="amnio"', q.amnio)}
-          <span class="qlab">Saline (mL)</span>${num1('data-qbl="saline"', q.saline)}</div>
-        <div class="qres">Canister − fluids <b data-qfluid>${Math.round(parts.fluid)}</b> mL</div></div>`
-    : `<div class="qrow"><div class="qcell"><span class="qlab">Bag volume (mL)</span>${num1('data-qbl="bag"', q.bag)}</div>
-        <div class="qcell"><span class="qlab">Amniotic (mL)</span>${num1('data-qbl="amnio"', q.amnio)}</div>
-        <div class="qres">Bag − fluid <b data-qfluid>${Math.round(parts.fluid)}</b> mL</div></div>`;
-  const rows = q.rows.map((r, i) => `<div class="qrow">
-      <div class="qcell"><span class="qlab">Weighing ${i + 1} (g)${q.rows.length > 1 ? ` <button class="qx" data-a="qblDelRow" data-i="${i}" aria-label="Remove weighing">✕</button>` : ''}</span>
-        ${num1(`data-qr="${i}"`, r.g, 'Wet')}</div>
-      <div class="qcell"><span class="qlab">What's in it</span>
-        ${r.items.map((it, j) => `<div class="qitem"><select data-qi="${i}" data-qj="${j}" data-qf="name">${opts(it.name)}</select>
-          ${it.name === OTHER
-            ? `<span class="qtimes">g</span><input type="number" inputmode="decimal" data-qi="${i}" data-qj="${j}" data-qf="grams" value="${esc(it.grams || '')}" placeholder="Dry">`
-            : `<span class="qtimes">×</span><input type="number" inputmode="numeric" data-qi="${i}" data-qj="${j}" data-qf="count" value="${esc(it.count)}" placeholder="#">`}
-          <button class="qx" data-a="qblDelItem" data-i="${i}" data-j="${j}" aria-label="Remove">✕</button></div>`).join('')}
-        <button class="qadd" data-a="qblAddItem" data-i="${i}">+ item</button></div>
-      <div class="qres">Dry <span data-qdry="${i}">${Math.round(parts.rows[i].dry)}</span> g · blood <b data-qrow="${i}">${Math.round(parts.rows[i].blood)}</b> mL</div></div>`).join('');
-  openSheet(`<div class="h-row"><h3>QBL · ${p.id === 'solo' ? 'tracker' : esc(roomLabel(p))}</h3><div class="qbl-total${parts.total >= qblLimit(p) ? ' over' : ''}"><span id="qbl-total">${parts.total}</span> mL</div></div>
-    <div id="qbl-alert" class="qbl-alert"${parts.total >= qblLimit(p) ? '' : ' hidden'}><span>⚠ QBL ≥ ${qblLimit(p)} mL — hemorrhage</span>
-      <button class="linkish" data-a="pphCard">PPH meds ›</button></div>
+  // A number box with its unit inside it
+  const box = (attrs, val, unit, ph, mode = 'decimal') => `<span class="qbox"><input type="number" inputmode="${mode}" ${attrs} value="${esc(val)}" placeholder="${ph || ''}">${unit ? `<i>${unit}</i>` : ''}</span>`;
+  const line = (label, inner) => `<label class="qline"><span>${label}</span>${inner}</label>`;
+  const fluids = `<div class="qcard"><div class="qcard-h">Fluids</div>
+    ${cs ? line('Canister', box('data-qbl="canister"', q.canister, 'mL')) + line('Amniotic', box('data-qbl="amnio"', q.amnio, 'mL')) + line('Saline', box('data-qbl="saline"', q.saline, 'mL'))
+      : line('Bag volume', box('data-qbl="bag"', q.bag, 'mL')) + line('Amniotic', box('data-qbl="amnio"', q.amnio, 'mL'))}
+    <div class="qres">${cs ? 'Canister' : 'Bag'} − fluid${cs ? 's' : ''} <b data-qfluid>${Math.round(parts.fluid)}</b> mL</div></div>`;
+  const rows = q.rows.map((r, i) => `<div class="qcard" data-qcard="${i}">
+      <div class="qcard-h">Weighing ${i + 1}${q.rows.length > 1 ? `<button class="del-btn" data-a="qblDelRow" data-i="${i}">${TRASH_SVG}Delete</button>` : ''}</div>
+      ${line('Wet weight', box(`data-qr="${i}"`, r.g, 'g'))}
+      <div class="qsub">What's in it</div>
+      ${r.items.map((it, j) => `<div class="qitem"><select data-qi="${i}" data-qj="${j}" data-qf="name">${opts(it.name)}</select>
+        ${it.name === OTHER ? box(`data-qi="${i}" data-qj="${j}" data-qf="grams"`, it.grams || '', 'g', 'Dry')
+          : box(`data-qi="${i}" data-qj="${j}" data-qf="count"`, it.count, '', '#', 'numeric')}
+        <button class="qdel" data-a="qblDelItem" data-i="${i}" data-j="${j}" aria-label="Remove item">${TRASH_SVG}</button></div>`).join('')}
+      <button class="qadd" data-a="qblAddItem" data-i="${i}">+ Add item</button>
+      <div class="qres">Dry <span data-qdry="${i}">${Math.round(parts.rows[i].dry)}</span> g · Blood <b data-qrow="${i}">${Math.round(parts.rows[i].blood)}</b> mL</div></div>`).join('');
+  const over = parts.total >= qblLimit(p);
+  openSheet(`<h3>QBL · ${p.id === 'solo' ? 'tracker' : esc(roomLabel(p))}</h3>
     ${p.deliveredAt ? `<p class="muted small" style="margin-top:4px">${cs ? 'C/S (OR)' : 'Vaginal'} delivery</p>` : `<div class="seg" style="margin-top:10px">
       <button class="${cs ? 'on' : ''}" data-a="qblMode" data-m="cs">C/S (OR)</button>
       <button class="${cs ? '' : 'on'}" data-a="qblMode" data-m="vaginal">Vaginal</button></div>`}
-    <div class="qgrid">
-      <div class="qhead"><span>Wet</span><span>Dry / Subtract</span></div>
-      ${fluidRow}${rows}
-      <button class="btn block" style="margin-top:8px" data-a="qblAddRow">+ Another weighing</button>
-      <div class="qhead qtot"><span>Total Wet <b id="qbl-wet">${Math.round(parts.wet)}</b></span><span>Total Dry / Subtract <b id="qbl-dry">${Math.round(parts.dry)}</b></span></div>
-    </div>
+    ${fluids}${rows}
+    <button class="btn block" style="margin-top:10px" data-a="qblAddRow">+ Another weighing</button>
+    <div class="qcard qsum"><div class="muted small">Wet <b id="qbl-wet">${Math.round(parts.wet)}</b> − Dry <b id="qbl-dry">${Math.round(parts.dry)}</b></div>
+      <div class="qsum-big"><span>QBL</span><span class="qbl-total${over ? ' over' : ''}"><span id="qbl-total">${parts.total}</span> mL</span></div>
+      <div id="qbl-alert" class="qbl-alert"${over ? '' : ' hidden'}><span>⚠ QBL ≥ ${qblLimit(p)} mL — hemorrhage</span>
+        <button class="linkish" data-a="pphCard">PPH meds ›</button></div></div>
     <div class="btn-row"><button class="btn danger" data-a="qblClear">Clear</button><span style="flex:1"></span>
-    <button class="btn primary" data-a="closeSheet">Done</button></div>`);
+    <button class="btn primary" data-a="closeSheet">Done</button></div>`, true);
 }
 function updateQblTotals() {
   const parts = qblParts(qblOwner()), set = (sel, v) => { const el = $(sel); if (el) el.textContent = Math.round(v); };
@@ -2584,16 +2679,21 @@ function todoHtml(p, hideDone) {
       <button class="x" data-a="todoDel" data-p="${p.id}" data-id="${t.id}" aria-label="Delete">✕</button></div>`).join('')}
     </div><div class="todo-add"><input id="todo-new" data-p="${p.id}" placeholder="Add to-do" autocomplete="off"><button class="btn" data-a="todoAdd" data-p="${p.id}">Add</button></div>`;
 }
+const TRASH_SVG = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+const ROW_CHIPS = ['V/S', 'Temp', 'BG', 'Mag', 'Pit', 'SVE', 'Abx'];
+// Row popup: what's already on the row (tinted boxes, Delete) above the add section
 function renderRowEditor() {
-  const { p: pid, t } = ui.rowEdit, p = curPt(pid), tags = p.tags.filter(g => g.t === t);
+  const { p: pid, t } = ui.rowEdit, p = curPt(pid), tags = p.tags.filter(g => g.t === t).sort((a, b) => sinceStart(tagT(a)) - sinceStart(tagT(b)));
   openSheet(`<h3>${fmtT(t)} · ${esc(roomLabel(p))}</h3>
-    ${tags.length ? tags.map(g => `<div class="todo"><span class="it-l" style="padding:8px 0">${esc(g.label)}</span>
+    <div class="row-sec">On this row</div>
+    ${tags.length ? tags.map(g => `<div class="row-item"><span class="it-l">${esc(g.label)}${g.at ? ` <span class="muted">${fmtT(g.at)}</span>` : ''}</span>
       <select class="remind-sel" data-remind="${g.id}" aria-label="Reminder">${remindOptions(g.remind || 0, true)}</select>
       <button class="flag-btn${g.flag ? ' on' : ''}" data-a="tagFlag" data-id="${g.id}">⚑ ${g.flag ? 'Flagged' : 'Flag'}</button>
-      <button class="x" data-a="tagDel" data-id="${g.id}" aria-label="Remove">✕</button></div>`).join('') : '<p class="empty">Nothing added at this time yet.</p>'}
-    <div class="todo-add"><input id="row-new" placeholder="Add something at this time" autocomplete="off"><button class="btn" data-a="rowAdd">Add</button></div>
-    <div class="chips">${['V/S', 'Temp', 'BG', 'Mag', 'Pit', 'Cervical exam', 'Abx'].map(l => `<button class="chip" data-a="rowAdd" data-label="${l}">+ ${l}</button>`).join('')}</div>
-    <div class="btn-row end"><button class="btn primary" data-a="closeSheet">Done</button></div>`);
+      <button class="del-btn" data-a="tagDel" data-id="${g.id}">${TRASH_SVG}Delete</button></div>`).join('') : '<p class="empty">Nothing here yet.</p>'}
+    <div class="row-sec add">Add at ${fmtT(t)}</div>
+    <div class="chips row-chips">${ROW_CHIPS.map(l => `<button class="chip" data-a="rowAdd" data-label="${l}">${l}</button>`).join('')}<button class="chip" data-a="rowOther">Other…</button></div>
+    <div class="todo-add" id="row-other"${ui.rowOther ? '' : ' hidden'}><input id="row-new" placeholder="What are you adding?" autocomplete="off"><button class="btn" data-a="rowAdd">Add</button></div>
+    <div class="btn-row end"><button class="btn primary" data-a="closeSheet">Done</button></div>`, true);
 }
 
 const kindOptions = cur => Object.entries(KINDS).map(([k, t]) => `<option value="${k}"${k === cur ? ' selected' : ''}>${t}</option>`).join('');
@@ -2663,15 +2763,15 @@ const remindOptions = (cur, short) => REMIND_CHOICES.map(m => `<option value="${
 function reminderBanner() {
   const now = Date.now(), items = [];
   activePts().forEach(p => p.tags.forEach(g => {
-    if (g.done || g.dismissed || !g.remind || sinceStart(g.t) >= shiftLen()) return;
-    const at = slotMs(g.t);
+    if (g.done || g.dismissed || !g.remind || !inShiftTag(g)) return;
+    const at = tagMs(g);
     if (now >= at - g.remind * 60000) items.push({ p, g, at });
   }));
   if (!items.length) return '';
   items.sort((a, b) => a.at - b.at);
   return `<div class="remind-banner">${items.slice(0, 4).map(({ p, g, at }) => {
     const d = Math.round((at - now) / 60000);
-    return `<div class="remind-item${d <= 0 ? ' late' : ''}"><button class="remind-go" data-a="selPt" data-id="${p.id}">⏰ <b>${esc(roomLabel(p))}</b> · ${esc(g.label)} at ${fmtT(g.t)} · ${d > 0 ? 'in ' + mins(d) : d === 0 ? 'now' : mins(-d) + ' ago'}</button>
+    return `<div class="remind-item${d <= 0 ? ' late' : ''}"><button class="remind-go" data-a="selPt" data-id="${p.id}">⏰ <b>${esc(roomLabel(p))}</b> · ${esc(g.label)} at ${fmtT(tagT(g))} · ${d > 0 ? 'in ' + mins(d) : d === 0 ? 'now' : mins(-d) + ' ago'}</button>
       <button class="remind-x" data-a="remindClose" data-p="${p.id}" data-id="${g.id}" aria-label="Close reminder">✕</button></div>`;
   }).join('')}${items.length > 4 ? `<div class="muted small">+${items.length - 4} more</div>` : ''}</div>`;
 }
@@ -2685,12 +2785,12 @@ function overviewCard(p) {
     const late = left.filter(x => x.t <= now).length;
     lines.push(left.length ? `Fundals ${offs.length - left.length}/${offs.length}${late ? ` · <b class="due-txt">${late} due</b>` : ` · next ${hhmm(left[0].t)}`}` : 'Fundals done ✓');
   } else {
-    const open = p.tags.filter(g => !g.done && sinceStart(g.t) < shiftLen());
-    const late = open.filter(g => slotMs(g.t) <= now), missedFlag = late.filter(g => g.flag).length;
-    const upcoming = open.filter(g => slotMs(g.t) > now).sort((a, b) => sinceStart(a.t) - sinceStart(b.t));
-    const nextT = upcoming[0] && upcoming[0].t;
+    const open = p.tags.filter(g => !g.done && inShiftTag(g));
+    const late = open.filter(g => tagMs(g) <= now), missedFlag = late.filter(g => g.flag).length;
+    const upcoming = open.filter(g => tagMs(g) > now).sort((a, b) => sinceStart(tagT(a)) - sinceStart(tagT(b)));
+    const nextT = upcoming[0] && tagT(upcoming[0]);
     if (late.length) lines.push(`<b class="${missedFlag ? 'miss-txt' : 'due-txt'}">${late.length} past due</b>${missedFlag ? ` (${missedFlag} flagged)` : ''}`);
-    if (nextT) lines.push(`Next ${fmtT(nextT)} · ${upcoming.filter(g => g.t === nextT).map(g => esc(g.label)).join(', ')}`);
+    if (nextT) lines.push(`Next ${fmtT(nextT)} · ${upcoming.filter(g => tagT(g) === nextT).map(g => esc(g.label)).join(', ')}`);
   }
   const todoLeft = p.todos.filter(t => !t.done);
   if (todoLeft.length) lines.push(`To-do: ${todoLeft.length} left · ${esc(todoLeft[0].text)}`);
@@ -3087,7 +3187,7 @@ function tdEnd() {
   if (!td.on) { tdCancel(); return; }
   document.body.classList.remove('no-scroll'); edgeStop();
   const p = curPt(td.el.closest('.clock').dataset.p), g = p && p.tags.find(x => x.id === td.el.dataset.id);
-  if (g && td.row && td.row.dataset.t !== g.t) { g.t = td.row.dataset.t; g.dismissed = false; toast(`${g.label} moved to ${fmtT(g.t)}`); }
+  if (g && td.row && td.row.dataset.t !== g.t) { g.t = td.row.dataset.t; delete g.at; g.dismissed = false; toast(`${g.label} moved to ${fmtT(g.t)}`); }
   td.on = false; td.el = null; td.row = null; ui.suppressClick = true;
   save(); render();
   setTimeout(() => { ui.suppressClick = false; }, 400);
