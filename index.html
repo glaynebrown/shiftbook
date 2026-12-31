@@ -290,6 +290,7 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .qbl-total{font-size:26px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
 .qbl-total span{font-size:30px}
 .qbl-total.over{color:var(--danger)}
+.qbl-top{font-size:18px}.qbl-top span{font-size:20px}
 .qbl-alert{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--danger-soft);color:var(--danger);font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .qbl-alert[hidden]{display:none}
 .qbl-alert .linkish{color:var(--danger);text-decoration:underline}
@@ -297,23 +298,23 @@ body.no-scroll{overflow:hidden;touch-action:none}
 .eos-pt ul{margin:4px 0 0;padding-left:20px;font-size:14px;color:var(--ink)}
 .eos-ok{color:var(--done);font-weight:700;font-size:14px}
 .qbl-over{color:var(--danger);font-weight:800}
-.qcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--card)}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;margin-top:10px;background:var(--card)}
 .qcard-h{display:flex;align-items:center;justify-content:space-between;min-height:34px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
-.qline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
-.qline>span:first-child{font-size:15px;font-weight:600}
-.qline .qbox{width:150px}
+.qcols{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px;margin-top:2px}
+.qfld{display:block;margin-bottom:6px}
+.qlab{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:3px}
 .qbox{position:relative;display:block}
-.qbox input{height:44px;min-height:44px;padding:0 34px 0 12px;font-size:16px;text-align:right}
-.qbox i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none}
-.qsub{font-size:13px;color:var(--muted);font-weight:600;margin:12px 0 2px}
-.qitem{display:grid;grid-template-columns:minmax(0,1fr) 84px 36px;gap:6px;align-items:center;margin-top:6px}
-.qitem select{-webkit-appearance:none;appearance:none;height:44px;min-height:44px;padding:0 30px 0 12px;font-size:16px;min-width:0;
-  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center/12px 8px}
-.qitem .qbox input{padding:0 12px;text-align:center}
-.qitem .qbox:has(i) input{padding-right:24px}
-.qdel{width:36px;height:44px;display:grid;place-items:center;color:var(--danger)}
+.qbox input{height:42px;min-height:42px;padding:0 30px 0 10px;font-size:16px;text-align:right}
+.qbox i{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none}
+.qitem{display:grid;grid-template-columns:minmax(0,1fr) 50px 26px;gap:5px;align-items:center;margin-bottom:6px}
+.qitem select{-webkit-appearance:none;appearance:none;height:42px;min-height:42px;padding:0 24px 0 9px;font-size:15px;min-width:0;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 8px center/11px 7px}
+.qitem .qbox input{padding:0 4px;text-align:center}
+.qitem .qbox:has(i) input{padding-right:18px}
+.qitem .qbox i{right:5px}
+.qdel{width:26px;height:42px;display:grid;place-items:center;color:var(--danger)}
 .qdel svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.qadd{color:var(--accent);font-weight:700;font-size:14px;padding:8px 0 2px}
+.qadd{color:var(--accent);font-weight:700;font-size:14px;padding:4px 0 2px}
 .qres{font-size:13px;color:var(--muted);text-align:right;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
 .qsum{background:var(--accent-soft);border-color:transparent}
 .qsum-big{display:flex;align-items:baseline;justify-content:space-between;margin-top:2px}
@@ -2553,23 +2554,24 @@ function renderQblSheet() {
     + dw.map(d => `<option value="${esc(d.name)}"${d.name === cur ? ' selected' : ''}>${esc(d.name)}</option>`).join('');
   // A number box with its unit inside it
   const box = (attrs, val, unit, ph, mode = 'decimal') => `<span class="qbox"><input type="number" inputmode="${mode}" ${attrs} value="${esc(val)}" placeholder="${ph || ''}">${unit ? `<i>${unit}</i>` : ''}</span>`;
-  const line = (label, inner) => `<label class="qline"><span>${label}</span>${inner}</label>`;
-  const fluids = `<div class="qcard"><div class="qcard-h">Fluids</div>
-    ${cs ? line('Canister', box('data-qbl="canister"', q.canister, 'mL')) + line('Amniotic', box('data-qbl="amnio"', q.amnio, 'mL')) + line('Saline', box('data-qbl="saline"', q.saline, 'mL'))
-      : line('Bag volume', box('data-qbl="bag"', q.bag, 'mL')) + line('Amniotic', box('data-qbl="amnio"', q.amnio, 'mL'))}
+  const fld = (label, inner) => `<label class="qfld"><span class="qlab">${label}</span>${inner}</label>`;
+  // Weight on the left (narrow), what's in it / other fluids on the right
+  const fluids = `<div class="qcard"><div class="qcard-h">Fluids</div><div class="qcols">
+    <div>${cs ? fld('Canister', box('data-qbl="canister"', q.canister, 'mL')) : fld('Bag', box('data-qbl="bag"', q.bag, 'mL'))}</div>
+    <div>${fld('Amniotic', box('data-qbl="amnio"', q.amnio, 'mL'))}${cs ? fld('Saline', box('data-qbl="saline"', q.saline, 'mL')) : ''}</div></div>
     <div class="qres">${cs ? 'Canister' : 'Bag'} − fluid${cs ? 's' : ''} <b data-qfluid>${Math.round(parts.fluid)}</b> mL</div></div>`;
   const rows = q.rows.map((r, i) => `<div class="qcard" data-qcard="${i}">
       <div class="qcard-h">Weighing ${i + 1}${q.rows.length > 1 ? `<button class="del-btn" data-a="qblDelRow" data-i="${i}">${TRASH_SVG}Delete</button>` : ''}</div>
-      ${line('Wet weight', box(`data-qr="${i}"`, r.g, 'g'))}
-      <div class="qsub">What's in it</div>
+      <div class="qcols"><div>${fld('Wet', box(`data-qr="${i}"`, r.g, 'g'))}</div>
+      <div><span class="qlab">What's in it</span>
       ${r.items.map((it, j) => `<div class="qitem"><select data-qi="${i}" data-qj="${j}" data-qf="name">${opts(it.name)}</select>
         ${it.name === OTHER ? box(`data-qi="${i}" data-qj="${j}" data-qf="grams"`, it.grams || '', 'g', 'Dry')
           : box(`data-qi="${i}" data-qj="${j}" data-qf="count"`, it.count, '', '#', 'numeric')}
         <button class="qdel" data-a="qblDelItem" data-i="${i}" data-j="${j}" aria-label="Remove item">${TRASH_SVG}</button></div>`).join('')}
-      <button class="qadd" data-a="qblAddItem" data-i="${i}">+ Add item</button>
+      <button class="qadd" data-a="qblAddItem" data-i="${i}">+ Add item</button></div></div>
       <div class="qres">Dry <span data-qdry="${i}">${Math.round(parts.rows[i].dry)}</span> g · Blood <b data-qrow="${i}">${Math.round(parts.rows[i].blood)}</b> mL</div></div>`).join('');
   const over = parts.total >= qblLimit(p);
-  openSheet(`<h3>QBL · ${p.id === 'solo' ? 'tracker' : esc(roomLabel(p))}</h3>
+  openSheet(`<div class="h-row"><h3>QBL · ${p.id === 'solo' ? 'tracker' : esc(roomLabel(p))}</h3><div class="qbl-total qbl-top${over ? ' over' : ''}"><span id="qbl-total-top">${parts.total}</span> mL</div></div>
     ${p.deliveredAt ? `<p class="muted small" style="margin-top:4px">${cs ? 'C/S (OR)' : 'Vaginal'} delivery</p>` : `<div class="seg" style="margin-top:10px">
       <button class="${cs ? 'on' : ''}" data-a="qblMode" data-m="cs">C/S (OR)</button>
       <button class="${cs ? '' : 'on'}" data-a="qblMode" data-m="vaginal">Vaginal</button></div>`}
@@ -2584,9 +2586,9 @@ function renderQblSheet() {
 }
 function updateQblTotals() {
   const parts = qblParts(qblOwner()), set = (sel, v) => { const el = $(sel); if (el) el.textContent = Math.round(v); };
-  set('#qbl-total', parts.total); set('#qbl-wet', parts.wet); set('#qbl-dry', parts.dry); set('[data-qfluid]', parts.fluid);
+  set('#qbl-total', parts.total); set('#qbl-total-top', parts.total); set('#qbl-wet', parts.wet); set('#qbl-dry', parts.dry); set('[data-qfluid]', parts.fluid);
   const over = parts.total >= qblLimit(qblOwner());
-  $('.qbl-total').classList.toggle('over', over); $('#qbl-alert').hidden = !over;
+  $$('.qbl-total').forEach(el => el.classList.toggle('over', over)); $('#qbl-alert').hidden = !over;
   parts.rows.forEach((r, i) => { set(`[data-qrow="${i}"]`, r.blood); set(`[data-qdry="${i}"]`, r.dry); });
 }
 // Timeout: every "___" in the C/S timeout card becomes a fill-in blank
